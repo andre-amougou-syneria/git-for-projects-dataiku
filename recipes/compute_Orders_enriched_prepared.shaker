@@ -1,31 +1,137 @@
 {
   "columnsSelection": {
-    "mode": "ALL"
+    "mode": "ALL",
+    "list": [
+      {
+        "d": true,
+        "name": "order_date"
+      },
+      {
+        "d": true,
+        "name": "order_date_year"
+      },
+      {
+        "d": true,
+        "name": "order_date_month"
+      },
+      {
+        "d": true,
+        "name": "order_week_of_year"
+      },
+      {
+        "d": true,
+        "name": "order_date_day"
+      },
+      {
+        "d": true,
+        "name": "order_day_of_week"
+      },
+      {
+        "d": true,
+        "name": "pages_visited"
+      },
+      {
+        "d": true,
+        "name": "order_id"
+      },
+      {
+        "d": true,
+        "name": "order_number"
+      },
+      {
+        "d": true,
+        "name": "customer_id"
+      },
+      {
+        "d": true,
+        "name": "tshirt_category"
+      },
+      {
+        "d": true,
+        "name": "total"
+      },
+      {
+        "d": true,
+        "name": "gender"
+      },
+      {
+        "d": true,
+        "name": "birthdate"
+      },
+      {
+        "d": true,
+        "name": "age"
+      },
+      {
+        "d": true,
+        "name": "user_agent_brand"
+      },
+      {
+        "d": true,
+        "name": "user_agent_os"
+      },
+      {
+        "d": true,
+        "name": "user_agent_osversion"
+      },
+      {
+        "d": true,
+        "name": "user_agent_osflavor"
+      },
+      {
+        "d": true,
+        "name": "ip_address"
+      },
+      {
+        "d": true,
+        "name": "ip_address_geopoint"
+      },
+      {
+        "d": true,
+        "name": "ip_address_city"
+      },
+      {
+        "d": true,
+        "name": "ip_address_country"
+      },
+      {
+        "d": true,
+        "name": "campaign"
+      },
+      {
+        "d": true,
+        "name": "dataset"
+      }
+    ]
   },
   "explorationSampling": {
     "_refreshTrigger": 0,
     "selection": {
-      "filter": {
-        "distinct": false,
-        "enabled": false
-      },
       "latestPartitionsN": 1,
       "maxRecords": 10000,
+      "maxRecordsForDisplay": -1,
       "ordering": {
         "rules": [],
         "enabled": false
       },
       "withinFirstN": -1,
-      "partitionSelectionMethod": "ALL",
       "maxStoredBytes": 104857600,
+      "ascending": true,
+      "timeout": -1,
+      "filter": {
+        "distinct": false,
+        "enabled": false
+      },
+      "partitionSelectionMethod": "ALL",
       "targetRatio": 0.02,
       "maxReadUncompressedBytes": -1,
-      "samplingMethod": "HEAD_SEQUENTIAL",
-      "timeout": -1
+      "samplingMethod": "HEAD_SEQUENTIAL"
     },
     "autoRefreshSample": false
   },
   "explorationFilters": [],
+  "columnOrder": [],
+  "columnUseScientificNotationByName": {},
   "origin": "PREPARE_RECIPE",
   "exploreUIParams": {
     "autoRefresh": true
@@ -38,6 +144,7 @@
       "type": "FindReplace",
       "params": {
         "output": "",
+        "useDatasetForMapping": false,
         "mapping": [
           {
             "from": "Wh Tshirt M",
@@ -81,7 +188,11 @@
         ],
         "timezone_id": "UTC",
         "appliesTo": "SINGLE_COLUMN",
-        "lang": "auto"
+        "lang": "auto",
+        "outType": {
+          "name": "out",
+          "type": "date"
+        }
       },
       "alwaysShowComment": false
     },
@@ -148,7 +259,11 @@
         ],
         "timezone_id": "UTC",
         "appliesTo": "SINGLE_COLUMN",
-        "lang": "auto"
+        "lang": "auto",
+        "outType": {
+          "name": "out",
+          "type": "date"
+        }
       },
       "alwaysShowComment": false
     },
@@ -226,7 +341,8 @@
       "type": "CreateColumnWithGREL",
       "params": {
         "expression": "tshirt_quantity * tshirt_price",
-        "column": "total"
+        "column": "total",
+        "errorColumn": ""
       },
       "alwaysShowComment": false
     },
@@ -252,9 +368,13 @@
       "type": "DateDifference",
       "params": {
         "output": "age",
+        "excludeHolidays": false,
+        "excludeWeekends": false,
+        "calendar_id": "FR",
         "input2": "order_date",
         "outputUnit": "YEARS",
         "input1": "birthdate",
+        "timezone_id": "use_preferred_timezone",
         "compareTo": "COLUMN",
         "reverse": false
       },
@@ -266,12 +386,12 @@
       "disabled": false,
       "type": "MinMaxProcessor",
       "params": {
-        "upperBound": "102.0",
+        "upperBound": "100",
         "columns": [
           "age"
         ],
         "clear": true,
-        "lowerBound": "14.00"
+        "lowerBound": "10"
       },
       "alwaysShowComment": false
     }
@@ -280,6 +400,25 @@
   "previewMode": "ALL_ROWS",
   "vizSampling": {
     "_refreshTrigger": 0,
+    "selection": {
+      "useMemTable": false,
+      "filter": {
+        "distinct": false,
+        "enabled": false
+      },
+      "latestPartitionsN": 1,
+      "maxRecords": -1,
+      "ordering": {
+        "rules": [],
+        "enabled": false
+      },
+      "withinFirstN": -1,
+      "partitionSelectionMethod": "ALL",
+      "targetRatio": 0.02,
+      "maxReadUncompressedBytes": -1,
+      "samplingMethod": "FULL",
+      "ascending": true
+    },
     "autoRefreshSample": false
   },
   "analysisColumnData": {},
@@ -315,6 +454,8 @@
   "coloring": {
     "scheme": "MEANING_AND_STATUS",
     "individualColumns": [],
-    "valueColoringMode": "HASH"
+    "coloringGroups": [],
+    "valueColoringMode": "HASH",
+    "individualColumnsRules": []
   }
 }
